@@ -500,7 +500,6 @@ tbody tr:last-child td{border-bottom:none}
           <div class="card">
             <div class="cb">
               <div class="ctitle">📊 O que fazer daqui para frente</div>
-              <div class="urgbox" id="sm-alcance" style="display:none"></div>
               <div class="rgrid" style="margin-top:14px">
                 <div class="metric m-n"><div class="lbl">Captação diária necessária</div><div class="val" id="sm-esforco">—</div></div>
                 <div class="metric m-n"><div class="lbl">Dias úteis restantes</div><div class="val" id="sm-rest">—</div></div>
@@ -1684,10 +1683,6 @@ function calcSaldo() {
   document.getElementById('sm-estimado').textContent=fmt(estimado);
   document.getElementById('sm-sem-pos').textContent=fmt(posicao);
   document.getElementById('sm-sem-med').textContent=fmt(semMedio);
-  // Alerta: captação necessária maior que toda a posição atual
-  const alc=document.getElementById('sm-alcance');
-  alc.style.display=captTotal>posicao?'block':'none';
-  alc.innerHTML=`⚠️ Meta de difícil alcance: a captação necessária supera toda a posição atual. Sem novas captações, o ano fecha em <strong>${(semMedio/meta*100).toFixed(1).replace('.',',')}% da meta</strong>.`;
   if(calculo<=0){
     document.getElementById('sm-esforco').textContent='🎉 META BATIDA!';
     document.getElementById('sm-esforco').style.color='#1a7a3c';
